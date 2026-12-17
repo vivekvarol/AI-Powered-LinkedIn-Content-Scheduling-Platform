@@ -1,0 +1,22 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Databases & logs
+*.sqlite
+*.sqlite3
+*.log
+
+# Archives
+*.zip
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

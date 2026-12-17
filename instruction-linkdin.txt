@@ -1,0 +1,78 @@
+Step 1: Open the LinkedIn Developer Portal
+Go to https://www.linkedin.com/developers/apps and log in with your LinkedIn account.
+Select your existing app, or click "Create App" if you haven't created one yet:
+App name: e.g., My Autonomous Agent
+LinkedIn Page: Link your LinkedIn company page or placeholder page (required by LinkedIn to create an app).
+App logo: Upload any square image (100x100px minimum).
+Check the legal terms and click Create app.
+Step 2: Enable the Required LinkedIn Products (Crucial Step)
+In your LinkedIn app dashboard, click on the Products tab at the top. You must add two free products:
+
+Sign In with LinkedIn using OpenID Connect:
+Click Request access (it is approved immediately).
+This grants: openid, profile, email.
+Share on LinkedIn:
+Click Request access (it is approved immediately).
+This grants: w_member_social (which allows publishing posts directly to your personal profile feed).
+IMPORTANT
+
+If you skip adding "Share on LinkedIn" under the Products tab, LinkedIn will reject authorization with an unauthorized_scope_error because w_member_social won't be active on your app.
+
+Step 3: Configure Redirect URL and Get Credentials
+Click the Auth tab in your LinkedIn app.
+Under Application credentials, you will find:
+Client ID
+Client Secret (click the eye icon to reveal it).
+Scroll down to OAuth 2.0 settings → Authorized redirect URLs for your app:
+Click the pencil icon / Add redirect URL and add:
+text
+http://localhost:8000/api/linkedin/callback
+Also add:
+text
+http://localhost:5173
+Click Update to save.
+Step 4: Update Your Backend Configuration (backend/.env)
+Open 
+
+.env
+ and set your LinkedIn credentials:
+
+env
+LINKEDIN_CLIENT_ID=your_actual_client_id_here
+LINKEDIN_CLIENT_SECRET=your_actual_client_secret_here
+LINKEDIN_REDIRECT_URI=http://localhost:8000/api/linkedin/callback
+LINKEDIN_API_VERSION=202401
+LINKEDIN_SCOPES=openid,profile,email,w_member_social
+Step 5: Start Your Development Servers
+Make sure both the Laravel backend and React frontend are running:
+
+Terminal 1 (Backend):
+
+powershell
+cd f:\xampp-8-2\htdocs\linkdin-agent\backend
+php artisan serve
+(Runs on http://127.0.0.1:8000)
+
+Terminal 2 (Frontend):
+
+powershell
+cd f:\xampp-8-2\htdocs\linkdin-agent\frontend
+npm run dev
+(Runs on http://localhost:5173)
+
+Step 6: Connect Your Profile in the Dashboard
+Open http://localhost:5173 in your browser.
+In the left sidebar, click on LinkedIn Accounts.
+Click the blue "Connect Personal Profile" button at the top right.
+LinkedIn's official authorization screen will open asking you to grant permission to share content on your personal feed.
+Click Agree & Confirm (or Allow).
+LinkedIn will redirect back to the app, securely store and encrypt your access token, and display your card with:
+Your name and profile picture
+Member URN: urn:li:person:...
+Destination Target: Personal Profile (urn:li:person)
+Status: Active & Connected
+How to Verify It's Working
+Go to the AI Post Generator tab in the dashboard.
+Generate a post or type your content.
+Click "Publish to Personal Profile Now".
+The system will dispatch the post directly to your personal LinkedIn profile feed and show the live LinkedIn Share URN!
